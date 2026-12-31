@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1160" height="544" viewBox="0 0 1160 544" role="img" aria-labelledby="title desc">
+  <title id="title">Change just the orange end of the step counter to mint</title>
+  <desc id="desc">The original ring fades from violet to orange. The solid stroke command makes the entire ring mint. A patch changes the last stop to mint while keeping the violet start and the shape of the ring.</desc>
+  <defs>
+    <linearGradient id="original" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#aa75ff"/>
+      <stop offset="1" stop-color="#ff924d"/>
+    </linearGradient>
+    <linearGradient id="patched" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#aa75ff"/>
+      <stop offset="1" stop-color="#43efbc"/>
+    </linearGradient>
+    <path id="progress" d="M-76.368 76.368 A108 108 0 1 1 76.368 76.368" fill="none" stroke-width="29" stroke-linecap="round"/>
+    <g id="dial">
+      <circle r="108" fill="none" stroke="#293347" stroke-width="29"/>
+      <g stroke="#dce4f3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate(-23 -56)">
+        <path d="M6 4 16 10 24 4 30 13 Q33 16 41 17 Q46 18 45 25 H3 Q0 14 6 4Z M4 20H44 M28 11 24 14 M32 14 29 17"/>
+      </g>
+      <text y="18" font-size="49" font-weight="700" letter-spacing="-1.8">7,500</text>
+      <text y="48" font-size="17" letter-spacing="3.5" font-weight="700" fill="#b9c5da">STEPS</text>
+    </g>
+  </defs>
+  <rect width="1160" height="544" rx="26" fill="#101624"/>
+  <g font-family="Helvetica Neue, Arial, sans-serif" fill="#f5f8ff" text-anchor="middle">
+    <text x="580" y="58" font-size="37" font-weight="700" letter-spacing="-.7">Change just the <tspan fill="#ff924d">orange</tspan> end to <tspan fill="#43efbc">mint</tspan></text>
+    <path d="M40 88H1120 M391 116V504 M769 116V504" stroke="#303949" stroke-width="2"/>
+    <g font-size="25" font-weight="700">
+      <text x="202" y="137" fill="#c2ccde">Original</text>
+      <text x="580" y="137">Existing tool</text>
+      <text x="958" y="137" fill="#52f2c4">Proposed tool</text>
+    </g>
+    <g transform="translate(202 296)">
+      <use xlink:href="#dial"/>
+      <use xlink:href="#progress" stroke="url(#original)"/>
+    </g>
+    <g transform="translate(580 296)">
+      <use xlink:href="#dial"/>
+      <use xlink:href="#progress" stroke="#43efbc"/>
+    </g>
+    <g transform="translate(958 296)">
+      <use xlink:href="#dial"/>
+      <use xlink:href="#progress" stroke="url(#patched)"/>
+    </g>
+    <g font-size="26" font-weight="500">
+      <text x="202" y="465">Violet to orange</text>
+      <text x="580" y="465">Solid mint</text>
+      <text x="958" y="465" fill="#52f2c4">Violet to mint</text>
+    </g>
+    <g font-size="20" font-family="Menlo, Consolas, monospace" fill="#b9c5da">
+      <text x="202" y="502">2 gradient stops</text>
+      <text x="580" y="502">set_stroke_color</text>
+      <text x="958" y="502">apply_node_patch</text>
+    </g>
+  </g>
+</svg>
